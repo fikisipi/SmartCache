@@ -20,6 +20,11 @@ public class MockCachingSystem implements CachingSystem {
     }
 
     @Override
+    public void purgeCache(Request request) {
+        cachedResponses.remove(request.url().toString());
+    }
+
+    @Override
     public <T> byte[] getFromCache(Request request) {
         return cachedResponses.get(request.url().toString());
     }
