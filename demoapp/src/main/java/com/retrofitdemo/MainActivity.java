@@ -91,7 +91,10 @@ public class MainActivity extends Activity {
         loadComments.run();
 
         this.swipeRefreshLayout = findViewById(R.id.swipe_refresh);
-        this.swipeRefreshLayout.setOnRefreshListener(loadComments::run);
+        this.swipeRefreshLayout.setOnRefreshListener(() -> {
+            service.getComments().purgeCache();
+            loadComments.run();
+        });
         this.swipeRefreshLayout.post(() -> swipeRefreshLayout.setRefreshing(true));
 
         this.commentAdapter = new CommentAdapter(this);

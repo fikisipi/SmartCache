@@ -54,6 +54,10 @@ public class SmartCallFactory extends CallAdapter.Factory {
         return new SmartCallFactory(BasicCaching.buildFromContext(ctx), new AndroidExecutor(), requestFilter);
     }
 
+    public void purgeCache(Request request) {
+        cachingSystem.purgeCache(request);
+    }
+
     @Override
     public CallAdapter<?, ?> get(final Type returnType, final Annotation[] annotations,
                                  final Retrofit retrofit) {
@@ -112,6 +116,11 @@ public class SmartCallFactory extends CallAdapter.Factory {
         @Override
         public Request request() {
             return request;
+        }
+
+        @Override
+        public void purgeCache() {
+            cachingSystem.purgeCache(request);
         }
 
         public SmartCallImpl(Executor callbackExecutor, Call<T> baseCall, Type responseType,

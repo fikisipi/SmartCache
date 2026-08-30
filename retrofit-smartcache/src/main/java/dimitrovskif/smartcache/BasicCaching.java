@@ -85,6 +85,19 @@ public class BasicCaching implements CachingSystem {
     }
 
     @Override
+    public void purgeCache(Request request) {
+        String cacheKey = urlToKey(request.url().url());
+        memoryCache.remove(cacheKey);
+        if (diskCache != null) {
+            try {
+                diskCache.remove(cacheKey);
+            } catch (IOException exc) {
+                Log.e("SmartCall", "", exc);
+            }
+        }
+    }
+
+    @Override
     public void clearCache() {
         memoryCache.evictAll();
         try {

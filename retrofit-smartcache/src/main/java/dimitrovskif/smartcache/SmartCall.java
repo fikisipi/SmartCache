@@ -29,6 +29,12 @@ public interface SmartCall<T> {
     void enqueue(retrofit2.Callback<T> callback);
 
     /**
+     * Remove this request from the cache. The next request will be fetched from the network and
+     * the cache will be updated with a successful response.
+     */
+    void purgeCache();
+
+    /**
      * Returns true if this call has been either {@linkplain #execute() executed} or {@linkplain
      * #enqueue(Callback) enqueued}. It is an error to execute or enqueue a call more than once.
      */
